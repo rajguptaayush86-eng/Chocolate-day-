@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day Vaisu 🍫</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(180deg,#3b1f1f,#120000);
+  color:#fff;
+}
+
+/* Tap Screen */
+#tapToStart{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#4e2a2a,#120000);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  cursor:pointer;
+}
+
+#tapToStart .box{
+  text-align:center;
+  animation:pulse 1.6s infinite;
+}
+
+#tapToStart h1{
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+}
+
+#tapToStart p{
+  margin-top:10px;
+  font-size:18px;
+  opacity:0.9;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+
+/* Floating Chocolates */
+.choco{
+  position:absolute;
+  top:-10vh;
+  animation:fall linear infinite;
+  opacity:0.9;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Main Content */
+.container{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+}
+
+.card{
+  max-width:900px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-radius:30px;
+  padding:40px 25px;
+  box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+.card h1{
+  font-family:'Great Vibes',cursive;
+  font-size:64px;
+  margin-bottom:10px;
+}
+
+.card h2{
+  font-size:34px;
+  color:#ffd6c9;
+  margin-bottom:25px;
+}
+
+.card p{
+  font-size:18px;
+  line-height:1.9;
+  margin-bottom:30px;
+}
+
+.signature{
+  font-size:20px;
+  opacity:0.95;
+}
+
+/* Glow */
+.glow{
+  animation:glow 2.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ffb3a7;}
+  to{text-shadow:0 0 25px #ffffff;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tap Screen -->
+<div id="tapToStart">
+  <div class="box">
+    <h1>🍫 Tap Anywhere 🍫</h1>
+    <p>For Vaisu</p>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Main -->
+<div class="container">
+  <div class="card">
+    <h1 class="glow">Happy Chocolate Day</h1>
+    <h2>Vaisu 🤎</h2>
+
+    <p>
+      Vaisu,<br><br>
+      If happiness had a flavor, it would taste like you.<br>
+      Sweeter than chocolate, warmer than every comfort I know.<br><br>
+      Every smile of yours melts me a little more,
+      and every tear of yours hurts me deeper than words can explain.
+      I made this just to remind you —
+      you are deeply loved, endlessly cared for,
+      and incredibly precious to me.
+      <br><br>
+      On this Chocolate Day,
+      I wish I could give you all the sweetness of the world,
+      but until then…
+      let this small piece of my heart be yours.
+    </p>
+
+    <div class="signature">
+      With all my heart,<br>
+      <strong>Ayush</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+const tap = document.getElementById("tapToStart");
+const music = document.getElementById("music");
+
+tap.addEventListener("click",()=>{
+  music.play();
+  tap.style.display="none";
+  startChocolateRain();
+});
+
+function startChocolateRain(){
+  const emojis = ["🍫","🤎","🍬","🍩","🍪"];
+  setInterval(()=>{
+    const span = document.createElement("span");
+    span.classList.add("choco");
+    span.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100+"vw";
+    span.style.fontSize = (18+Math.random()*30)+"px";
+    span.style.animationDuration = (6+Math.random()*6)+"s";
+    document.body.appendChild(span);
+
+    setTimeout(()=>{span.remove();},12000);
+  },200);
+}
+</script>
+
+</body>
+</html>
